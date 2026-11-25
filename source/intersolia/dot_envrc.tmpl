@@ -49,6 +49,6 @@ export FROSTMOLN_CLI_CONFIG=${FM_CONFIG}
 
 #KUBECONFIG_KEY=142c1281-6019-498d-9a1f-145106181bbe
 
-# Superagent MCP — organization API key, read by the superagent entry in ~/.mcp.json.
+# Superagent MCP — organization API key, read by the superagent entry in ~/source/intersolia/.mcp.json.
 # Rendered at chezmoi apply time: re-apply after changing the key in 1Password.
 export SUPERAGENT_API_KEY={{ onepasswordRead "op://Employee/Superagent API key/credential" | trim }}
