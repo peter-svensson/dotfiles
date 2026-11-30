@@ -9,6 +9,7 @@
 - Files managed by chezmoi must not be edited directly. Edit source files in the chezmoi source directory (`chezmoi source-path`)
 - Always specify `--context <context>` for kubectl. Check `.buildtools.yaml` or `.envrc` for the expected context. Never rely on the default.
 - Never use quote characters in # comments in Bash tool commands (triggers desync quote tracking warning)
+- Always write a clock time with its time zone, as `13:10 (UTC)` or `14:10 (CET)`. Any zone is fine and may differ between sources, as long as each time names its own. Applies to everything: chat, commits, PRs, tickets, docs.
 - Memory files: the filename must equal the `name:` slug, kebab-case. `name:` is a slug, not a sentence. Run `~/.claude/memory-lint.sh` to check index drift, dangling `[[links]]` and missing frontmatter.
 
 ## Workflow Orchestration
