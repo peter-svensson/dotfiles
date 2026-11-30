@@ -21,3 +21,11 @@ region = eu-west-1
 output = json
 
 # END_AWS_SSO_CLI_sparetimecoders
+
+# Frostmoln object storage, not AWS: S3 backend for infrastructure/frostmoln.
+# Credential scoped to the stc-terraform-state bucket (fm s3-credential
+# terraform-state-backend).
+[profile frostmoln-state]
+aws_access_key_id = {{ protonPass "pass://Personal/auths/FrostmolnStateAccessKeyId" | trim }}
+aws_secret_access_key = {{ protonPass "pass://Personal/auths/FrostmolnStateSecretAccessKey" | trim }}
+region = sweden

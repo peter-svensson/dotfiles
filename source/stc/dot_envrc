@@ -8,3 +8,13 @@ export KOPS_STATE_STORE=s3://${KOPS_STATE}
 export AWS_SSO_CONFIG=${PWD}/.aws-sso/config
 export AWS_CONFIG_FILE=${PWD}/.aws/config
 #export AWS_SDK_LOAD_CONFIG=1
+
+# Frostmoln — fm login for the sparetimecoders tenant. Not chezmoi-managed: fm and
+# the Terraform provider write rotated OIDC tokens back to it. fm reads FM_CONFIG,
+# the Terraform provider FROSTMOLN_CLI_CONFIG.
+export FM_CONFIG=${PWD}/.fm/config.yaml
+export FROSTMOLN_CLI_CONFIG=${FM_CONFIG}
+# Docker Hub pull-through cache (infrastructure/frostmoln). Forwarded from ~/.envrc
+# so the token stays in one Proton Pass entry.
+export TF_VAR_dockerhub_username=${DOCKERHUB_USERNAME}
+export TF_VAR_dockerhub_token=${DOCKERHUB_PASSWORD}
