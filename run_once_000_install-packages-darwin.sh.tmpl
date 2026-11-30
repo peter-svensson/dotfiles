@@ -5,6 +5,10 @@
 
 type brew >/dev/null 2>&1 || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
+# Homebrew refuses to load formulae from untrusted third-party taps
+# shellcheck disable=SC2046
+brew trust --tap $(awk -F'"' '/^tap /{print $2}' {{ joinPath .chezmoi.homeDir ".local" "share" "Brewfile" | quote }})
+
 brew bundle cleanup --force --file={{ joinPath .chezmoi.homeDir ".local" "share" "Brewfile" | quote }}
 brew bundle --file={{ joinPath .chezmoi.homeDir ".local" "share" "Brewfile" | quote }}
 
