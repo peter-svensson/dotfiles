@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Reload the mute-alerts-while-playing launch agent whenever its plist or script changes.
+# plist hash: {{ include "Library/LaunchAgents/com.sparetimecoders.mute-alerts-while-playing.plist.tmpl" | sha256sum }}
+# script hash: {{ include "dot_local/bin/executable_mute-alerts-while-playing" | sha256sum }}
+set -euo pipefail
+
+label=com.sparetimecoders.mute-alerts-while-playing
+plist="$HOME/Library/LaunchAgents/$label.plist"
+domain="gui/$(id -u)"
+
+launchctl bootout "$domain/$label" 2>/dev/null || true
+launchctl bootstrap "$domain" "$plist"

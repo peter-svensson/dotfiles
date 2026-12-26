@@ -1,0 +1,57 @@
+#!/bin/bash
+# Mutes the system alert volume while a music player is playing and restores
+# the previous level when playback stops.
+set -euo pipefail
+
+POLL_SECONDS="${POLL_SECONDS:-5}"
+PLAYERS=(Spotify Music)
+
+is_playing() {
+  # The "is running" guard stops osascript from launching the app.
+  [ "$(osascript -e "if application \"$1\" is running then tell application \"$1\" to return (player state is playing)" 2>/dev/null)" = true ]
+}
+
+any_playing() {
+  local player
+  for player in "${PLAYERS[@]}"; do
+    if is_playing "$player"; then return 0; fi
+  done
+  return 1
+}
+
+# Rex plays its own activity sounds through the normal output, so the alert
+# volume does not reach them. Rex not running is fine, hence the || true.
+# ponytail: restores to on, since Rex offers no way to read the setting back
+set_rex_sounds() {
+  local client
+  for client in $(rex client ls --json 2>/dev/null | jq -r ".clients[] | select(.info.kind == \"app\") | .client_id" 2>/dev/null); do
+    rex -C "$client" "do" client.setting.notifications.activity.sounds "value=$1" >/dev/null 2>&1 || true
+  done
+}
+
+saved=""
+
+restore() {
+  if [ -n "$saved" ]; then
+    osascript -e "set volume alert volume $saved"
+    set_rex_sounds true
+    saved=""
+  fi
+}
+
+trap restore EXIT
+trap 'exit 0' INT TERM
+
+# ponytail: polling, switch to playback-change events if the lag annoys
+while true; do
+  if any_playing; then
+    if [ -z "$saved" ]; then
+      saved="$(osascript -e 'alert volume of (get volume settings)')"
+      osascript -e 'set volume alert volume 0'
+      set_rex_sounds false
+    fi
+  else
+    restore
+  fi
+  sleep "$POLL_SECONDS"
+done
