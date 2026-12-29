@@ -1,16 +1,16 @@
-tap "anomalyco/tap"
-tap "buildkite/buildkite"
-tap "buildtool/taps"
-tap "frostmoln/tap"
-tap "hashicorp/tap"
-tap "oven-sh/bun"
-tap "protonpass/tap"
-tap "remind101/formulae"
-tap "schpet/tap"
-tap "score-spec/tap"
-tap "terraform-linters/tap"
-tap "updatecli/updatecli"
-tap "warrensbox/tap"
+tap "anomalyco/tap", trusted: true
+tap "buildkite/buildkite", trusted: true
+tap "buildtool/taps", trusted: true
+tap "frostmoln/tap", trusted: true
+tap "hashicorp/tap", trusted: true
+tap "oven-sh/bun", trusted: true
+tap "protonpass/tap", trusted: true
+tap "remind101/formulae", trusted: true
+tap "schpet/tap", trusted: true
+tap "score-spec/tap", trusted: true
+tap "terraform-linters/tap", trusted: true
+tap "updatecli/updatecli", trusted: true
+tap "warrensbox/tap", trusted: true
 brew "ack"
 brew "shellcheck"
 brew "actionlint"
